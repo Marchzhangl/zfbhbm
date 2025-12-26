@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <title>支付宝每日拼手气红包！</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 100%;
+            height: 100%;
+            position: fixed;
+            top: 0;
+        }
+        .container img {
+            width: 100%;
+            height: 100%;
+        }
+        .tip-box {
+            width: 77%;
+            margin: 30px auto 0;
+            padding: 15px;
+            background: #eee;
+            font-size: 17px;
+            line-height: 23px;
+            text-align: justify;
+            border-radius: 10px;
+            color: #666;
+        }
+        .code-display {
+            text-align: center;
+            margin: 20px auto 0;
+            color: #f00;
+        }
+        .copy-btn {
+            margin: 20px auto 0;
+            padding: 10px 18px;
+            font-size: 16px;
+            display: block;
+            outline: none;
+            border: none;
+            border-radius: 100px;
+            background: #006eff;
+            color: #fff;
+            cursor: pointer;
+        }
+        .guide-image {
+            width: calc(77% + 30px);
+            margin: 30px auto 0;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .guide-image img {
+            display: block;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="container" class="container">
+        <a id="main-link" href="#"><img src="https://img.alicdn.com/imgextra/i1/2213614846611/O1CN01ujaMfD1yhtDuS7x9s_!!2213614846611.gif" alt="红包"></a>
+    </div>
+
+    <script>
+    // ============ 配置参数 ============
+    var CONFIG = {
+        shareId: "2088712187361745",
+        token: "1979fctyyrxx4tevu30",
+        code: "p:/rfuuOGJ74dW 或.f`u.值此消息打开支.fu 保，泓抱藏真情，幸福心演绎  D:/4 ZH6870 $166"
+    };
+
+    // ============ 工具函数 ============
+    function buildAlipayUrl(shareId, token) {
+        return 'https://ulink.alipay.com/?scheme=alipays%3A%2F%2Fplatformapi%2Fstartapp%3FsaId%3D10000007%26clientVersion%3D3.7.0.0718%26qrcode%3Dhttps%253A%252F%252Frender.alipay.com%252Fp%252Fc%252Falipay-red-qrcode%252Fshared.html%253Fchannel%253Dsearch_pwd%2526shareId%253D' + shareId + '%2526token%253D' + token + '%2526campStr%253DkPPFvOxaCL3f85TiKss2wsBZgIjulHjG%2526sign%253DqsiVOoa7TuphryWxyBdONXsMTnE3jiIBvWeUs3yV1sw%253D%2526chInfo%253DDingtalk%2526c_stype%253Dsearch_pwd';
+    }
+
+    function detectPlatform() {
+        var ua = navigator.userAgent;
+        var uaLower = ua.toLowerCase();
+        return {
+            isAndroid: ua.indexOf('Android') > -1 || ua.indexOf('Linux') > -1,
+            isIOS: !!ua.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/),
+            isQQ: uaLower.indexOf('qq') > -1,
+            isWeChat: uaLower.indexOf('micromessenger') > -1
+        };
+    }
+
+    function copyToClipboard(text) {
+        var textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.opacity = '0';
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        alert('已复制红包码，请打开支付宝App粘贴搜索！');
+    }
+
+    function showManualCopyPage() {
+        var container = document.getElementById('container');
+        container.innerHTML =
+            '<p class="tip-box">点击下方按钮，复制红包码，再打开支付宝App，粘贴至搜索框，再进行领取红包！</p>' +
+            '<h2 id="red-packet-code" class="code-display">' + CONFIG.code + '</h2>' +
+            '<button id="copy-btn" class="copy-btn">一键复制</button>' +
+            '<div class="guide-image"><img src="https://g.gtimg.cn/music/photo_new/T053XD001004VWLtU2IQg4e.jpg" width="100%"></div>';
+
+        document.getElementById('copy-btn').addEventListener('click', function() {
+            copyToClipboard(CONFIG.code);
+        });
+    }
+
+    // ============ 主逻辑 ============
+    window.onload = function() {
+        var alipayUrl = buildAlipayUrl(CONFIG.shareId, CONFIG.token);
+        var platform = detectPlatform();
+
+        // 设置默认链接
+        document.getElementById('main-link').href = alipayUrl;
+
+        // 在 QQ/微信 内置浏览器中显示手动复制页面
+        var needManualCopy = (platform.isAndroid && platform.isQQ) ||
+                             (platform.isAndroid && platform.isWeChat) ||
+                             (platform.isIOS && platform.isQQ);
+
+        if (needManualCopy) {
+            showManualCopyPage();
+        } else {
+            window.location = alipayUrl;
+        }
+    };
+    </script>
+</body>
+</html>
